@@ -36,5 +36,24 @@ export default defineConfig([
       "sort-keys": "off"
     }
   },
+  {
+    files: ["tests/unit/**/*.test.js"],
+    rules: {
+      "init-declarations": "off",
+      "max-lines-per-function": "off",
+      "no-unused-vars": "off",
+      "sort-imports": "off"
+    }
+  },
+  {
+    files: ["tests/unit/helpers/**/*.js"],
+    rules: {
+      "func-style": "off",
+      "jsdoc/require-returns": "off",
+      "no-underscore-dangle": "off",
+      "no-use-before-define": "off",
+      "sort-imports": "off"
+    }
+  },
   { files: ["**/*.md"], plugins: { markdown }, language: "markdown/gfm", extends: ["markdown/recommended"] }
 ]);
