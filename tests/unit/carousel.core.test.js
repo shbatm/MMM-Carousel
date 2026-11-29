@@ -1,10 +1,10 @@
 /* eslint-disable max-lines-per-function, no-underscore-dangle, init-declarations, no-undef, sort-imports */
 
-import {after, afterEach, beforeEach, describe, it, mock} from "node:test";
+import { after, afterEach, beforeEach, describe, it, mock } from "node:test";
 import assert from "node:assert/strict";
-import {dirname, join} from "node:path";
-import {fileURLToPath} from "node:url";
-import {readFileSync} from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
@@ -46,7 +46,7 @@ global.KeyHandler = {};
 // Load the module by executing it in the global context
 const modulePath = join(__dirname, "../../MMM-Carousel.js");
 const moduleCode = readFileSync(modulePath, "utf8");
-const script = new vm.Script(moduleCode, {filename: "MMM-Carousel.js"});
+const script = new vm.Script(moduleCode, { filename: "MMM-Carousel.js" });
 const windowMock = {};
 const context = vm.createContext({
   Module: global.Module,
@@ -88,9 +88,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should return slide count when slides exist", () => {
       instance.modulesContext = {
-        slides: {slide1: [],
-          slide2: [],
-          slide3: []}
+        slides: { slide1: [], slide2: [], slide3: [] }
       };
       assert.equal(instance.getMaxSlideIndex(), 3);
     });
@@ -115,8 +113,7 @@ describe("MMM-Carousel Core Functions", () => {
 
   describe("calculateNextIndex", () => {
     it("should increment index by 1 with goDirection", () => {
-      const ctx = {currentIndex: 2,
-        slides: null};
+      const ctx = { currentIndex: 2, slides: null };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: -1,
         goDirection: 1,
@@ -127,8 +124,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should wrap around to 0 when exceeding max", () => {
-      const ctx = {currentIndex: 4,
-        slides: null};
+      const ctx = { currentIndex: 4, slides: null };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: -1,
         goDirection: 1,
@@ -138,8 +134,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should wrap around to last when going negative", () => {
-      const ctx = {currentIndex: 0,
-        slides: null};
+      const ctx = { currentIndex: 0, slides: null };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: -1,
         goDirection: -1,
@@ -149,8 +144,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should jump to specific index", () => {
-      const ctx = {currentIndex: 2,
-        slides: null};
+      const ctx = { currentIndex: 2, slides: null };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: 4,
         goDirection: 0,
@@ -160,8 +154,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should set noChange when jumping to current index", () => {
-      const ctx = {currentIndex: 2,
-        slides: null};
+      const ctx = { currentIndex: 2, slides: null };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: 2,
         goDirection: 0,
@@ -173,9 +166,7 @@ describe("MMM-Carousel Core Functions", () => {
     it("should find slide by name", () => {
       const ctx = {
         currentIndex: 0,
-        slides: {main: [],
-          page2: [],
-          page3: []}
+        slides: { main: [], page2: [], page3: [] }
       };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: -1,
@@ -189,9 +180,7 @@ describe("MMM-Carousel Core Functions", () => {
     it("should set noChange when slide name not found", () => {
       const ctx = {
         currentIndex: 1,
-        slides: {main: [],
-          page2: [],
-          page3: []}
+        slides: { main: [], page2: [], page3: [] }
       };
       const result = instance.calculateNextIndex(ctx, {
         goToIndex: -1,
@@ -207,15 +196,14 @@ describe("MMM-Carousel Core Functions", () => {
 
   describe("getSlideTimer", () => {
     it("should return individual slide timing when defined", () => {
-      instance.config.timings = {0: 5000,
-        2: 15000};
+      instance.config.timings = { 0: 5000, 2: 15000 };
       instance.config.transitionInterval = 10000;
       assert.equal(instance.getSlideTimer(0), 5000);
       assert.equal(instance.getSlideTimer(2), 15000);
     });
 
     it("should return default transitionInterval when slide timing not defined", () => {
-      instance.config.timings = {0: 5000};
+      instance.config.timings = { 0: 5000 };
       instance.config.transitionInterval = 10000;
       assert.equal(instance.getSlideTimer(1), 10000);
     });
@@ -229,42 +217,38 @@ describe("MMM-Carousel Core Functions", () => {
 
   describe("shouldShowModuleInSlide", () => {
     it("should match module by name string", () => {
-      const module = {name: "calendar"};
+      const module = { name: "calendar" };
       assert.equal(instance.shouldShowModuleInSlide(module, "calendar"), true);
       assert.equal(instance.shouldShowModuleInSlide(module, "weather"), false);
     });
 
     it("should match module by config object with name", () => {
-      const module = {name: "calendar",
-        data: {config: {}}};
-      const slideConfig = {name: "calendar"};
+      const module = { name: "calendar", data: { config: {} } };
+      const slideConfig = { name: "calendar" };
       assert.equal(instance.shouldShowModuleInSlide(module, slideConfig), true);
     });
 
     it("should match module by carouselId when specified", () => {
       const module = {
         name: "calendar",
-        data: {config: {carouselId: "cal1"}}
+        data: { config: { carouselId: "cal1" } }
       };
-      const slideConfig = {name: "calendar",
-        carouselId: "cal1"};
+      const slideConfig = { name: "calendar", carouselId: "cal1" };
       assert.equal(instance.shouldShowModuleInSlide(module, slideConfig), true);
     });
 
     it("should not match when carouselId differs", () => {
       const module = {
         name: "calendar",
-        data: {config: {carouselId: "cal1"}}
+        data: { config: { carouselId: "cal1" } }
       };
-      const slideConfig = {name: "calendar",
-        carouselId: "cal2"};
+      const slideConfig = { name: "calendar", carouselId: "cal2" };
       assert.equal(instance.shouldShowModuleInSlide(module, slideConfig), false);
     });
 
     it("should handle module without data property", () => {
-      const module = {name: "weather"};
-      const slideConfig = {name: "weather",
-        carouselId: "w1"};
+      const module = { name: "weather" };
+      const slideConfig = { name: "weather", carouselId: "w1" };
       // When module.data is undefined, carouselId is treated as undefined -> matches
       assert.equal(instance.shouldShowModuleInSlide(module, slideConfig), true);
     });
@@ -272,9 +256,9 @@ describe("MMM-Carousel Core Functions", () => {
     it("should match when slideConfig has no carouselId", () => {
       const module = {
         name: "calendar",
-        data: {config: {carouselId: "cal1"}}
+        data: { config: { carouselId: "cal1" } }
       };
-      const slideConfig = {name: "calendar"};
+      const slideConfig = { name: "calendar" };
       assert.equal(instance.shouldShowModuleInSlide(module, slideConfig), true);
     });
   });
@@ -296,7 +280,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should return default when no override exists", () => {
       instance.config.transitionInterval = 10000;
-      instance.config.top_left = {enabled: true};
+      instance.config.top_left = { enabled: true };
       assert.equal(instance.getTransitionTimer("top_left"), 10000);
     });
   });
@@ -311,7 +295,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should ignore events from input fields", () => {
       const event = {
-        target: {tagName: "INPUT"},
+        target: { tagName: "INPUT" },
         key: "ArrowRight",
         preventDefault: mock.fn()
       };
@@ -321,7 +305,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should ignore events from contentEditable", () => {
       const event = {
-        target: {isContentEditable: true},
+        target: { isContentEditable: true },
         key: "ArrowRight",
         preventDefault: mock.fn()
       };
@@ -331,7 +315,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should ignore events from textarea fields", () => {
       const event = {
-        target: {tagName: "TEXTAREA"},
+        target: { tagName: "TEXTAREA" },
         key: "ArrowRight",
         preventDefault: mock.fn()
       };
@@ -341,7 +325,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should ignore events from select elements", () => {
       const event = {
-        target: {tagName: "SELECT"},
+        target: { tagName: "SELECT" },
         key: "ArrowLeft",
         preventDefault: mock.fn()
       };
@@ -351,7 +335,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should navigate to next slide on ArrowRight", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "ArrowRight",
         preventDefault: mock.fn()
       };
@@ -365,7 +349,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should navigate to previous slide on ArrowLeft", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "ArrowLeft",
         preventDefault: mock.fn()
       };
@@ -378,7 +362,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should toggle timer on ArrowDown", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "ArrowDown",
         preventDefault: mock.fn()
       };
@@ -389,7 +373,7 @@ describe("MMM-Carousel Core Functions", () => {
     it("should jump to home on Home key", () => {
       instance.config.homeSlide = 2;
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "Home",
         preventDefault: mock.fn()
       };
@@ -402,7 +386,7 @@ describe("MMM-Carousel Core Functions", () => {
     it("should jump to home on 0 key", () => {
       instance.config.homeSlide = 1;
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "0",
         preventDefault: mock.fn()
       };
@@ -414,7 +398,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should jump to slide 1 on key \"1\"", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "1",
         preventDefault: mock.fn()
       };
@@ -426,7 +410,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should jump to slide 5 on key \"5\"", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "5",
         preventDefault: mock.fn()
       };
@@ -438,7 +422,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should not navigate when slide number exceeds max", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "9",
         preventDefault: mock.fn()
       };
@@ -450,7 +434,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should not call preventDefault for unhandled keys", () => {
       const event = {
-        target: {tagName: "DIV"},
+        target: { tagName: "DIV" },
         key: "x",
         preventDefault: mock.fn()
       };
@@ -479,7 +463,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should not register duplicate handlers", () => {
       instance.config.enableKeyboardControl = true;
-      instance.keyboardHandler = {existing: true}; // Already registered
+      instance.keyboardHandler = { existing: true }; // Already registered
       const initialHandler = instance.keyboardHandler;
       instance.setupNativeKeyboardHandler();
       assert.equal(instance.keyboardHandler, initialHandler);
@@ -505,7 +489,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should handle object with slide property", () => {
-      instance.handleCarouselGoto({slide: "home"});
+      instance.handleCarouselGoto({ slide: "home" });
       const args = instance.manualTransition.mock.calls[0].arguments;
       assert.equal(args[0], null);
       assert.equal(args[1], 0);
@@ -525,8 +509,7 @@ describe("MMM-Carousel Core Functions", () => {
 
   describe("parseUrlParam", () => {
     beforeEach(() => {
-      instance.modulesContext = {slides: {Home: [],
-        "News Feed": []}};
+      instance.modulesContext = { slides: { Home: [], "News Feed": [] } };
     });
 
     it("should return null for an empty value", () => {
@@ -539,11 +522,11 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should return a slide object for a known slide name", () => {
-      assert.deepEqual({...instance.parseUrlParam("Home")}, {slide: "Home"});
+      assert.deepEqual({ ...instance.parseUrlParam("Home") }, { slide: "Home" });
     });
 
     it("should handle slide names with spaces (already decoded by URLSearchParams)", () => {
-      assert.deepEqual({...instance.parseUrlParam("News Feed")}, {slide: "News Feed"});
+      assert.deepEqual({ ...instance.parseUrlParam("News Feed") }, { slide: "News Feed" });
     });
 
     it("should return null for unknown slide names", () => {
@@ -611,7 +594,7 @@ describe("MMM-Carousel Core Functions", () => {
         href: "http://localhost:8080/mirror?foo=bar&carousel=1#page",
         search: "?foo=bar&carousel=1"
       };
-      windowMock.history = {replaceState: mock.fn()};
+      windowMock.history = { replaceState: mock.fn() };
       instance.urlParamActive = false;
     });
 
@@ -646,7 +629,7 @@ describe("MMM-Carousel Core Functions", () => {
     beforeEach(() => {
       instance.updatePause = mock.fn();
       instance.restartTimer = mock.fn();
-      instance.transitionTimer = {id: 123};
+      instance.transitionTimer = { id: 123 };
       instance.isManualMode = false;
     });
 
@@ -675,7 +658,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should pause when timer is running", () => {
-      instance.transitionTimer = {id: 456};
+      instance.transitionTimer = { id: 456 };
       instance.toggleTimer();
       assert.equal(instance.transitionTimer, null);
       assert.equal(instance.updatePause.mock.calls[0].arguments[0], true);
@@ -690,7 +673,7 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should not toggle in manual mode", () => {
       instance.isManualMode = true;
-      instance.transitionTimer = {id: 789};
+      instance.transitionTimer = { id: 789 };
       instance.toggleTimer();
       assert.equal(instance.updatePause.mock.calls.length, 0);
     });
@@ -707,7 +690,7 @@ describe("MMM-Carousel Core Functions", () => {
       instance.config.mode = "slides";
       instance.updatePause = mock.fn();
       instance.scheduleNextTransition = mock.fn();
-      instance.modulesContext = {currentIndex: 2};
+      instance.modulesContext = { currentIndex: 2 };
       instance.isManualMode = false;
     });
 
@@ -734,34 +717,32 @@ describe("MMM-Carousel Core Functions", () => {
   describe("buildModulesContext", () => {
     it("should build context for slides mode", () => {
       instance.config.mode = "slides";
-      instance.config.slides = {page1: [],
-        page2: []};
+      instance.config.slides = { page1: [], page2: [] };
       instance.config.showPageIndicators = true;
       instance.config.showPageControls = false;
       instance.config.slideFadeInSpeed = 500;
       instance.config.slideFadeOutSpeed = 300;
-      instance.config.timings = {0: 8000};
+      instance.config.timings = { 0: 8000 };
 
       const modules = [
-        {name: "clock"},
-        {name: "weather"}
+        { name: "clock" },
+        { name: "weather" }
       ];
       const ctx = instance.buildModulesContext(modules);
 
       assert.equal(ctx.modules, modules);
-      assert.deepEqual(ctx.slides, {page1: [],
-        page2: []});
+      assert.deepEqual(ctx.slides, { page1: [], page2: [] });
       assert.equal(ctx.currentIndex, -1);
       assert.equal(ctx.showPageIndicators, true);
       assert.equal(ctx.showPageControls, false);
       assert.equal(ctx.slideFadeInSpeed, 500);
       assert.equal(ctx.slideFadeOutSpeed, 300);
-      assert.deepEqual(ctx.timings, {0: 8000});
+      assert.deepEqual(ctx.timings, { 0: 8000 });
     });
 
     it("should build context for global mode without slides", () => {
       instance.config.mode = "global";
-      const modules = [{name: "calendar"}];
+      const modules = [{ name: "calendar" }];
       const ctx = instance.buildModulesContext(modules);
 
       assert.equal(ctx.modules, modules);
@@ -786,7 +767,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should clear existing timer before scheduling", () => {
-      instance.transitionTimer = {id: 999};
+      instance.transitionTimer = { id: 999 };
       instance.scheduleNextTransition(0);
       // Timer should be cleared and rescheduled
       assert.notEqual(instance.transitionTimer, null);
@@ -794,7 +775,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should use individual slide timing when available", () => {
-      instance.config.timings = {2: 5000};
+      instance.config.timings = { 2: 5000 };
       instance.getSlideTimer = mock.fn(() => 5000);
       instance.scheduleNextTransition(2);
       assert.equal(instance.getSlideTimer.mock.calls[0].arguments[0], 2);
@@ -855,7 +836,7 @@ describe("MMM-Carousel Core Functions", () => {
     });
 
     it("should handle CAROUSEL_GOTO notification", () => {
-      const payload = {slide: "home"};
+      const payload = { slide: "home" };
       instance.notificationReceived("CAROUSEL_GOTO", payload, {});
       assert.equal(instance.handleCarouselGoto.mock.calls.length, 1);
       assert.equal(instance.handleCarouselGoto.mock.calls[0].arguments[0], payload);
@@ -916,12 +897,9 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should filter by ignoreModules in global mode", () => {
       const allModules = [
-        {name: "calendar",
-          data: {position: "top_left"}},
-        {name: "weather",
-          data: {position: "top_left"}},
-        {name: "clock",
-          data: {position: "bottom_bar"}}
+        { name: "calendar", data: { position: "top_left" } },
+        { name: "weather", data: { position: "top_left" } },
+        { name: "clock", data: { position: "bottom_bar" } }
       ];
 
       global.MM.getModules = () => ({
@@ -943,14 +921,10 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should filter by position and ignoreModules in positional mode", () => {
       const allModules = [
-        {name: "calendar",
-          data: {position: "top_left"}},
-        {name: "weather",
-          data: {position: "top_left"}},
-        {name: "clock",
-          data: {position: "top_left"}},
-        {name: "newsfeed",
-          data: {position: "bottom_bar"}}
+        { name: "calendar", data: { position: "top_left" } },
+        { name: "weather", data: { position: "top_left" } },
+        { name: "clock", data: { position: "top_left" } },
+        { name: "newsfeed", data: { position: "bottom_bar" } }
       ];
 
       global.MM.getModules = () => ({
@@ -976,14 +950,14 @@ describe("MMM-Carousel Core Functions", () => {
           name: "calendar",
           data: {
             position: "top_left",
-            config: {carouselId: "cal-main"}
+            config: { carouselId: "cal-main" }
           }
         },
         {
           name: "calendar",
           data: {
             position: "top_left",
-            config: {carouselId: "cal-alt"}
+            config: { carouselId: "cal-alt" }
           }
         }
       ];
@@ -1008,9 +982,8 @@ describe("MMM-Carousel Core Functions", () => {
 
     it("should handle modules without data property", () => {
       const allModules = [
-        {name: "calendar",
-          data: {position: "top_left"}},
-        {name: "simple-module"} // No data property
+        { name: "calendar", data: { position: "top_left" } },
+        { name: "simple-module" } // No data property
       ];
 
       instance.config.ignoreModules = [];
@@ -1106,7 +1079,7 @@ describe("MMM-Carousel Core Functions", () => {
     it("should prefer individual timings over timeout", () => {
       instance.config.transitionInterval = 0;
       instance.config.transitionTimeout = 5000;
-      instance.config.timings = {0: 3000};
+      instance.config.timings = { 0: 3000 };
       instance.getSlideTimer = mock.fn(() => 3000);
 
       instance.scheduleNextTransition(0);
@@ -1140,15 +1113,13 @@ describe("MMM-Carousel Core Functions", () => {
 
       global.setTimeout = (...args) => {
         const id = originalSetTimeout.apply(global, args);
-        activeTimers.push({id,
-          type: "timeout"});
+        activeTimers.push({ id, type: "timeout" });
         return id;
       };
 
       global.setInterval = (...args) => {
         const id = originalSetInterval.apply(global, args);
-        activeTimers.push({id,
-          type: "interval"});
+        activeTimers.push({ id, type: "interval" });
         return id;
       };
 
@@ -1361,8 +1332,7 @@ describe("MMM-Carousel Transition Logic", () => {
         modules: [mod1],
         slides: {
           page1: [
-            {name: "calendar",
-              classes: "custom-class"}
+            { name: "calendar", classes: "custom-class" }
           ]
         },
         currentIndex: 0,
@@ -1376,8 +1346,7 @@ describe("MMM-Carousel Transition Logic", () => {
       assert.equal(instance.applyModuleStyles.mock.calls.length, 1);
       const args = instance.applyModuleStyles.mock.calls[0].arguments;
       assert.equal(args[0], mod1);
-      assert.deepEqual(args[1], {name: "calendar",
-        classes: "custom-class"});
+      assert.deepEqual(args[1], { name: "calendar", classes: "custom-class" });
     });
   });
 
@@ -1393,15 +1362,13 @@ describe("MMM-Carousel Transition Logic", () => {
 
       global.setTimeout = (...args) => {
         const id = originalSetTimeout.apply(global, args);
-        activeTimers.push({id,
-          type: "timeout"});
+        activeTimers.push({ id, type: "timeout" });
         return id;
       };
 
       global.setInterval = (...args) => {
         const id = originalSetInterval.apply(global, args);
-        activeTimers.push({id,
-          type: "interval"});
+        activeTimers.push({ id, type: "interval" });
         return id;
       };
 
@@ -1506,8 +1473,7 @@ describe("MMM-Carousel Transition Logic", () => {
     });
 
     it("should update slide indicators", () => {
-      instance.modulesContext.slides = {page1: [],
-        page2: []};
+      instance.modulesContext.slides = { page1: [], page2: [] };
       instance.moduleTransition(null, 1);
 
       assert.equal(instance.updateSlideIndicators.mock.calls.length, 1);

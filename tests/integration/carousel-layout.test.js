@@ -1,9 +1,9 @@
-import {after, before, test} from "node:test";
-import {dirname, resolve} from "node:path";
+import { after, before, test } from "node:test";
+import { dirname, resolve } from "node:path";
 import assert from "node:assert/strict";
-import {chromium} from "playwright";
-import {fileURLToPath} from "node:url";
-import {readFileSync} from "node:fs";
+import { chromium } from "playwright";
+import { fileURLToPath } from "node:url";
+import { readFileSync } from "node:fs";
 
 const testDirectory = dirname(fileURLToPath(import.meta.url));
 const mirrorRoot = resolve(testDirectory, "../../../..");
@@ -15,7 +15,7 @@ const carouselSource = readFileSync(resolve(carouselRoot, "MMM-Carousel.js"), "u
 let browser = null;
 
 before(async () => {
-  browser = await chromium.launch({headless: true});
+  browser = await chromium.launch({ headless: true });
 });
 
 after(async () => {
@@ -29,8 +29,7 @@ const getLayout = (page) => page.evaluate(() => ({
 }));
 
 const setupPage = async () => {
-  const page = await browser.newPage({viewport: {width: 1280,
-    height: 800}});
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });
   await page.setContent(`
     <html>
       <body>
@@ -48,19 +47,18 @@ const setupPage = async () => {
       </body>
     </html>
   `);
-  await page.addStyleTag({content: coreStyles});
+  await page.addStyleTag({ content: coreStyles });
   const coreLayout = await getLayout(page);
-  await page.addStyleTag({content: carouselStyles});
+  await page.addStyleTag({ content: carouselStyles });
   await page.addScriptTag({
     content: "window.Module = {register(name, definition) {window.carouselDefinition = definition;}};"
   });
-  await page.addScriptTag({content: carouselSource});
+  await page.addScriptTag({ content: carouselSource });
 
-  return {page,
-    coreLayout};
+  return { page, coreLayout };
 };
 
-const appendCarousel = (page, {id, config, targetSelector, beforeSelector = null}) => page.evaluate((options) => {
+const appendCarousel = (page, { id, config, targetSelector, beforeSelector = null }) => page.evaluate((options) => {
   const definition = window.carouselDefinition;
   const content = definition.getDom.call({
     config: options.config,
@@ -81,10 +79,7 @@ const appendCarousel = (page, {id, config, targetSelector, beforeSelector = null
   } else {
     target.appendChild(carousel);
   }
-}, {id,
-  config,
-  targetSelector,
-  beforeSelector}).then(() => getLayout(page));
+}, { id, config, targetSelector, beforeSelector }).then(() => getLayout(page));
 
 const getLayoutDelta = (initialLayout, currentLayout) => ({
   clockTopDelta: currentLayout.clockTop - initialLayout.clockTop,
@@ -93,7 +88,7 @@ const getLayoutDelta = (initialLayout, currentLayout) => ({
 });
 
 test("only visible Carousel controls change the mirror layout", async () => {
-  const {page, coreLayout} = await setupPage();
+  const { page, coreLayout } = await setupPage();
 
   try {
     const layoutWithoutControls = await appendCarousel(page, {
@@ -109,9 +104,7 @@ test("only visible Carousel controls change the mirror layout", async () => {
 
     assert.deepEqual(
       getLayoutDelta(coreLayout, layoutWithoutControls),
-      {clockTopDelta: 0,
-        bodyHeightDelta: 0,
-        bottomRegionOffsetDelta: 0},
+      { clockTopDelta: 0, bodyHeightDelta: 0, bottomRegionOffsetDelta: 0 },
       "a Carousel with hidden controls should not change the mirror layout"
     );
 
@@ -122,8 +115,7 @@ test("only visible Carousel controls change the mirror layout", async () => {
         mode: "slides",
         showPageIndicators: true,
         showPageControls: false,
-        slides: {first: [],
-          second: []}
+        slides: { first: [], second: [] }
       },
       targetSelector: "#bottom-region .container"
     });
@@ -180,7 +172,7 @@ const getSelectorScopeStyles = (page) => page.evaluate(() => {
 });
 
 test("Carousel UI selectors stay scoped to the carousel container", async () => {
-  const {page} = await setupPage();
+  const { page } = await setupPage();
 
   try {
     await appendCarousel(page, {
@@ -189,8 +181,7 @@ test("Carousel UI selectors stay scoped to the carousel container", async () => 
         mode: "slides",
         showPageIndicators: true,
         showPageControls: true,
-        slides: {first: [],
-          second: []}
+        slides: { first: [], second: [] }
       },
       targetSelector: ".region.top.left .container"
     });

@@ -166,7 +166,7 @@ Module.register("MMM-Carousel", {
    */
   handleKeyboardEvent (event) {
     // Ignore if user is typing in an input field
-    const {target} = event;
+    const { target } = event;
     if (target && (target.isContentEditable || [
       "INPUT",
       "TEXTAREA",
@@ -272,7 +272,7 @@ Module.register("MMM-Carousel", {
     }
     const slides = this.modulesContext?.slides;
     if (slides && Object.keys(slides).includes(val)) {
-      return {slide: val};
+      return { slide: val };
     }
     Log.warn(`[MMM-Carousel] Unknown slide in URL parameter: ${val}`);
     return null;
@@ -364,7 +364,7 @@ Module.register("MMM-Carousel", {
       Object.keys(this.config.slides).forEach((slideName) => {
         api.actions[slideName.replace(/\s/gu, "").toLowerCase()] = {
           notification: "CAROUSEL_GOTO",
-          payload: {slide: slideName},
+          payload: { slide: slideName },
           prettyName: `Go To Slide ${slideName}`
         };
       });
@@ -544,7 +544,7 @@ Module.register("MMM-Carousel", {
    * @returns {object} Context object with modules and carousel configuration
    */
   buildModulesContext (modules) {
-    const {mode, slides: configSlides} = this.config;
+    const { mode, slides: configSlides } = this.config;
     let slides = null;
     if (mode === "slides") {
       slides = configSlides;
@@ -599,12 +599,12 @@ Module.register("MMM-Carousel", {
 
         // Hide all, then show current
         for (const mod of ctx.modules) {
-          mod.hide(ctx.slideFadeOutSpeed, false, {lockString: "mmmc"});
+          mod.hide(ctx.slideFadeOutSpeed, false, { lockString: "mmmc" });
         }
         if (ctx.slideFadeOutSpeed > 0) {
           await this.delay(ctx.slideFadeOutSpeed);
         }
-        ctx.modules[ctx.currentIndex].show(ctx.slideFadeInSpeed, false, {lockString: "mmmc"});
+        ctx.modules[ctx.currentIndex].show(ctx.slideFadeInSpeed, false, { lockString: "mmmc" });
       };
 
       // Clear any previously running timer for this position to avoid leaking intervals
@@ -871,22 +871,22 @@ Module.register("MMM-Carousel", {
         for (const slideConfig of slideModules) {
           if (this.shouldShowModuleInSlide(module, slideConfig)) {
             this.applyModuleStyles(module, slideConfig, this.selectWrapper.bind(this));
-            module.show(ctx.slideFadeInSpeed, false, {lockString: "mmmc"});
+            module.show(ctx.slideFadeInSpeed, false, { lockString: "mmmc" });
             show = true;
             break;
           }
         }
 
         if (!show) {
-          module.hide(0, false, {lockString: "mmmc"});
+          module.hide(0, false, { lockString: "mmmc" });
         }
       } else {
         // Simple mode: show only current index module
         const moduleIndex = ctx.modules.indexOf(module);
         if (moduleIndex === ctx.currentIndex) {
-          module.show(ctx.slideFadeInSpeed, false, {lockString: "mmmc"});
+          module.show(ctx.slideFadeInSpeed, false, { lockString: "mmmc" });
         } else {
-          module.hide(0, false, {lockString: "mmmc"});
+          module.hide(0, false, { lockString: "mmmc" });
         }
       }
     }
@@ -926,12 +926,12 @@ Module.register("MMM-Carousel", {
     ctx.currentIndex = result.nextIndex;
 
     Log.debug(`[MMM-Carousel] Transitioning to slide ${ctx.currentIndex}`);
-    this.sendNotification("CAROUSEL_CHANGED", {slide: ctx.currentIndex});
+    this.sendNotification("CAROUSEL_CHANGED", { slide: ctx.currentIndex });
     this.updateUrlParam(ctx.currentIndex);
 
     // First, hide all modules
     for (const module of ctx.modules) {
-      module.hide(ctx.slideFadeOutSpeed, false, {lockString: "mmmc"});
+      module.hide(ctx.slideFadeOutSpeed, false, { lockString: "mmmc" });
     }
 
     // Update indicators
@@ -966,8 +966,11 @@ Module.register("MMM-Carousel", {
     const carousel = document.querySelector(".mmm-carousel-container");
 
     if (carousel) {
-      if (this.paused) carousel.classList.add("mmm-carousel-paused");
-      else carousel.classList.remove("mmm-carousel-paused");
+      if (this.paused) {
+        carousel.classList.add("mmm-carousel-paused");
+      } else {
+        carousel.classList.remove("mmm-carousel-paused");
+      }
     }
   },
 
