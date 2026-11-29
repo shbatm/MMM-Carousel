@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.7.8](https://github.com/shbatm/MMM-Carousel/compare/v0.7.7...v0.7.8) (2026-11-29)
+
+### Features
+
+* **config:** add module config schema ([585f8a4](https://github.com/shbatm/MMM-Carousel/commit/585f8a40d5b200969a9a2bd127d6338759d955a4))
+
+### Code Refactoring
+
+* adapt code base to new linter rules ([654662b](https://github.com/shbatm/MMM-Carousel/commit/654662b6de4f70aee77872c64cde6bffa1a57c10))
+
+### Tests
+
+* split carousel unit suite ([d6de75a](https://github.com/shbatm/MMM-Carousel/commit/d6de75a34476406878862d7a14c178649f529b10))
+
+### Chores
+
+* update devDependencies ([83d4fd2](https://github.com/shbatm/MMM-Carousel/commit/83d4fd20e49f0efe467da10be079bce8937ad1c5))
+
 ## [0.7.7](https://github.com/shbatm/MMM-Carousel/compare/v0.7.6...v0.7.7) (2026-10-05)
 
 ### Bug Fixes
