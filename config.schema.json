@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "transitionInterval": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Slide rotation interval in milliseconds"
+    },
+    "slideFadeInSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Fade-in duration in milliseconds"
+    },
+    "slideFadeOutSpeed": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Fade-out duration in milliseconds"
+    },
+    "ignoreModules": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Module names or carousel IDs excluded from rotation"
+    },
+    "mode": {
+      "type": "string",
+      "enum": ["global", "positional", "slides"],
+      "description": "Carousel mode"
+    },
+    "top_bar": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "top_left": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "top_center": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "top_right": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "upper_third": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "middle_center": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "lower_third": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "bottom_left": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "bottom_center": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "bottom_right": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "bottom_bar": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "fullscreen_above": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "fullscreen_below": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "ignoreModules": { "type": "array", "items": { "type": "string" } },
+        "overrideTransitionInterval": { "type": "integer", "minimum": 0 }
+      },
+      "description": "Position-specific rotation settings"
+    },
+    "slides": {
+      "description": "Slide groups; supports the default array form and named slide objects"
+    },
+    "showPageIndicators": {
+      "type": "boolean",
+      "description": "Show slide indicators"
+    },
+    "showPageControls": {
+      "type": "boolean",
+      "description": "Show previous and next controls"
+    },
+    "timings": {
+      "type": "object",
+      "additionalProperties": { "type": "integer", "minimum": 0 },
+      "description": "Per-slide rotation intervals in milliseconds"
+    },
+    "enableKeyboardControl": {
+      "type": "boolean",
+      "description": "Enable built-in keyboard navigation"
+    },
+    "keyBindings": {
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "mode": { "type": "string" },
+        "map": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "description": "MMM-KeyBindings integration settings"
+    },
+    "transitionTimeout": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Time in milliseconds before returning to the home slide"
+    },
+    "homeSlide": { "description": "Home slide index or name" },
+    "urlParam": {
+      "type": "boolean",
+      "description": "Sync the current slide with the carousel URL query parameter"
+    }
+  }
+}
